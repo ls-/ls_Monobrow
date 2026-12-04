@@ -182,6 +182,17 @@ do
 			end
 
 			if addon.GAMEVERSION.Forever then
+				-- Pet XP
+				if UnitExists("pet") then
+					local cur, max = GetPetExperience()
+					local hasPetUI, isHunterPet = HasPetUI()
+					if hasPetUI and isHunterPet and max > 0 then
+						index = index + 1
+
+						self[index]:UpdatePetXP(cur, max)
+					end
+				end
+
 				-- PvP Rank
 				if C.db.char.rank_points then
 					local info = C_MajorFactions.GetMajorFactionProgressionInfo(2800)
