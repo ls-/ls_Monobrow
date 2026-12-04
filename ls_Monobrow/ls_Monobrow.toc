@@ -1,6 +1,6 @@
-## Interface: 16001, 120105
+## Interface: 16001, 120107
 ## Author: lightspark
-## Version: 120105.04
+## Version: 120107.01
 ## Title: LS: |cff1fcecbMonobrow|r
 ## Notes: Just like your eyebrows it's all in one!
 ## IconTexture: Interface\AddOns\ls_Monobrow\assets\logo-64
