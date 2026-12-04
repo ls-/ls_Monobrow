@@ -38,5 +38,4 @@ L["SHADOW"] = "Тень"
 L["SHIFT_CLICK_TO_SHOW_AS_XP"] = "|cffffffffЗажмите Shift и щелкните|r, чтобы показывать как панель опыта."
 L["SUPPORT_FEEDBACK"] = "Поддержка и обратная связь"
 L["TEXTURE"] = "Текстура"
-
 L["XP_PET"] = "Опыт питомца"
