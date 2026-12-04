@@ -47,5 +47,4 @@ L["SHADOW"] = "Shadow"
 L["SHIFT_CLICK_TO_SHOW_AS_XP"] = "|cffffffffShift click|r to show as experience bar."
 L["SUPPORT_FEEDBACK"] = "Support & Feedback"
 L["TEXTURE"] = "Texture"
-
 L["XP_PET"] = "Pet XP"
