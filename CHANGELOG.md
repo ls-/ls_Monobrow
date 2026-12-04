@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Version 120107.01
+
+- Added 12.1.7 support.
+- [Forever] Added support for pet XP. A bar segment will be automatically shown for eligible pets.
+
 ## Version 120105.04
 
 - Separate retail and forever code a bit better.

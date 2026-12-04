@@ -6,7 +6,6 @@ local _G = getfenv(0)
 
 -- Mine
 addon.CHANGELOG = [[
-- Added WoW Forever support.
-- Added support for PvP Rank Points.
-- Added the layout info manager akin to the profile manager. Located in Options > AddOns > LS: Monobrow > Layouts.
+- Added 12.1.7 support.
+- [Forever] Added support for pet XP. A bar segment will be automatically shown for eligible pets.
 ]]

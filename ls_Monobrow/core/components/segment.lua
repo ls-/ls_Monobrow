@@ -373,6 +373,15 @@ do
 
 			self:Update(data.renownReputationEarned, data.renownLevelThreshold, 0, C.db.global.colors.faction[UnitFactionGroup("player")])
 		end
+
+		function segment_ext_proto:UpdatePetXP(cur, max)
+			self.tooltipInfo = {
+				header = L["XP_PET"],
+				line1 = L["LEVEL_TOOLTIP"]:format(UnitLevel("pet")),
+			}
+
+			self:Update(cur, max, 0, C.db.global.colors.xp[2])
+		end
 	end
 
 	function segment_ext_proto:UpdateText(cur, max)

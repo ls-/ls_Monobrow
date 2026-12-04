@@ -182,6 +182,17 @@ do
 			end
 
 			if addon.GAMEVERSION.Forever then
+				-- Pet XP
+				if UnitExists("pet") then
+					local cur, max = GetPetExperience()
+					local hasPetUI, isHunterPet = HasPetUI()
+					if hasPetUI and isHunterPet and max > 0 then
+						index = index + 1
+
+						self[index]:UpdatePetXP(cur, max)
+					end
+				end
+
 				-- PvP Rank
 				if C.db.char.rank_points then
 					local info = C_MajorFactions.GetMajorFactionProgressionInfo(2800)
@@ -317,6 +328,13 @@ do
 					timer = C_Timer.NewTimer(0.1, deferredUpdate)
 				end
 			end
+		elseif event == "MAJOR_FACTION_RENOWN_LEVEL_CHANGED" then
+			local factionID = ...
+			if factionID == 2800 then
+				if not timer then
+					timer = C_Timer.NewTimer(0.1, deferredUpdate)
+				end
+			end
 		else
 			if not timer then
 				timer = C_Timer.NewTimer(0.1, deferredUpdate)
@@ -363,19 +381,9 @@ function addon.Bar:Create()
 	bar:SetScript("OnEvent", bar.OnEvent)
 	bar:SetScript("OnSizeChanged", bar.OnSizeChanged)
 
-	-- all
+	-- common
 	bar:RegisterEvent("PLAYER_UPDATE_RESTING")
 	bar:RegisterEvent("UPDATE_EXHAUSTION")
-	-- honour
-	bar:RegisterEvent("HONOR_XP_UPDATE")
-	bar:RegisterEvent("ZONE_CHANGED")
-	bar:RegisterEvent("ZONE_CHANGED_NEW_AREA")
-	-- artefact
-	-- bar:RegisterEvent("ARTIFACT_XP_UPDATE")
-	-- bar:RegisterUnitEvent("UNIT_INVENTORY_CHANGED", "player")
-	-- azerite
-	bar:RegisterEvent("AZERITE_ITEM_EXPERIENCE_CHANGED")
-	bar:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
 	-- xp
 	bar:RegisterEvent("DISABLE_XP_GAIN")
 	bar:RegisterEvent("ENABLE_XP_GAIN")
@@ -384,19 +392,38 @@ function addon.Bar:Create()
 	bar:RegisterEvent("UPDATE_EXPANSION_LEVEL")
 	-- rep
 	bar:RegisterEvent("UPDATE_FACTION")
-	-- house xp
-	bar:RegisterEvent("HOUSE_LEVEL_FAVOR_UPDATED")
-	bar:RegisterEvent("PLAYER_HOUSE_LIST_UPDATED")
-	bar:RegisterEvent("TRACKED_HOUSE_CHANGED")
-	-- neighborhood initiative
-	bar:RegisterEvent("NEIGHBORHOOD_INITIATIVE_UPDATED")
-	-- travel points
-	bar:RegisterEvent("PERKS_ACTIVITIES_UPDATED")
-	-- state / visibility
-	bar:RegisterEvent("PET_BATTLE_CLOSE")
-	bar:RegisterEvent("PET_BATTLE_OPENING_START")
-	bar:RegisterUnitEvent("UNIT_ENTERED_VEHICLE", "player")
-	bar:RegisterUnitEvent("UNIT_EXITED_VEHICLE", "player")
+
+	if addon.GAMEVERSION.Forever then
+		-- pet xp
+		bar:RegisterUnitEvent("UNIT_PET", "player")
+		bar:RegisterUnitEvent("UNIT_PET_EXPERIENCE", "player")
+		-- pvp rank points
+		bar:RegisterEvent("MAJOR_FACTION_RENOWN_LEVEL_CHANGED")
+	elseif addon.GAMEVERSION.Standard then
+		-- honour
+		bar:RegisterEvent("HONOR_XP_UPDATE")
+		bar:RegisterEvent("ZONE_CHANGED")
+		bar:RegisterEvent("ZONE_CHANGED_NEW_AREA")
+		-- artefact
+		-- bar:RegisterEvent("ARTIFACT_XP_UPDATE")
+		-- bar:RegisterUnitEvent("UNIT_INVENTORY_CHANGED", "player")
+		-- azerite
+		bar:RegisterEvent("AZERITE_ITEM_EXPERIENCE_CHANGED")
+		bar:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
+		-- house xp
+		bar:RegisterEvent("HOUSE_LEVEL_FAVOR_UPDATED")
+		bar:RegisterEvent("PLAYER_HOUSE_LIST_UPDATED")
+		bar:RegisterEvent("TRACKED_HOUSE_CHANGED")
+		-- neighborhood initiative
+		bar:RegisterEvent("NEIGHBORHOOD_INITIATIVE_UPDATED")
+		-- travel points
+		bar:RegisterEvent("PERKS_ACTIVITIES_UPDATED")
+		-- state / visibility
+		bar:RegisterEvent("PET_BATTLE_CLOSE")
+		bar:RegisterEvent("PET_BATTLE_OPENING_START")
+		bar:RegisterUnitEvent("UNIT_ENTERED_VEHICLE", "player")
+		bar:RegisterUnitEvent("UNIT_EXITED_VEHICLE", "player")
+	end
 
 	return bar
 end
