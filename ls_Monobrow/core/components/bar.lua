@@ -429,7 +429,7 @@ function addon.Bar:Create()
 end
 
 function addon.Bar:UpdateFading()
-	local config = addon:GetLayout()
+	local config = addon:GetConfig()
 	if config.fade.enabled then
 		if config.fade.combat then
 			addon.Fader:WatchCombat(LSMonobrow, config.fade.min_alpha)

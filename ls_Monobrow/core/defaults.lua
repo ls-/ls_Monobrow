@@ -9,13 +9,7 @@ local next = _G.next
 -- Mine
 do
 	local DEFAULT_PRESET
-	local defaultIndex = 0
-
-	if C_EditMode.GetEditModeDefaultLayout then
-		defaultIndex = C_EditMode.GetEditModeDefaultLayout()
-	elseif Constants.EditModeLayoutConsts then
-		defaultIndex = Constants.EditModeLayoutConsts.EditModeDefaultLayout
-	end
+	local defaultIndex = C_EditMode.GetEditModeDefaultLayout()
 
 	for k, v in next, Enum.EditModePresetLayouts do
 		if v == defaultIndex then
@@ -28,12 +22,24 @@ do
 	end
 end
 
-function addon:GetLayout()
-	return C.db.profile.layouts[addon:GetActiveLayoutName()]
-end
+LEM:RegisterCallback("create", function(newLayoutName, _, sourceLayoutName)
+	if sourceLayoutName then
+		addon:CopyTable(C.db.profile.layouts[sourceLayoutName], C.db.profile.layouts[newLayoutName])
+	end
+end)
 
-function addon:GetDefaultLayout()
-	return D.profile.layouts["*"]
+LEM:RegisterCallback("delete", function(oldLayoutName)
+	C.db.profile.layouts[oldLayoutName] = nil
+end)
+
+LEM:RegisterCallback("rename", function(oldLayoutName, newLayoutName)
+	addon:CopyTable(C.db.profile.layouts[oldLayoutName], C.db.profile.layouts[newLayoutName])
+
+	C.db.profile.layouts[oldLayoutName] = nil
+end)
+
+function addon:GetConfig()
+	return C.db.profile.layouts[addon:GetActiveLayoutName()]
 end
 
 function addon:GetBorderList()
@@ -54,9 +60,9 @@ D.global = {
 		addon = rgb(31, 206, 203), -- #1FCECB (Crayola Robin's Egg Blue)
 		faction = {
 			-- Alliance = rgb(0, 173, 240), -- #00ADF0 (Blizzard Colour)
-			Alliance = rgb(64, 84, 202), -- #4054CA (7.5PB 4/16)
+			Alliance = rgb(49, 57, 162), -- #3139a2 (7.5PB 3/14)
 			-- Horde = rgb(255, 41, 52), -- #FF2934 (Blizzard Colour)
-			Horde = rgb(231, 53, 42), -- #E7352A (7.5R 5/16)
+			Horde = rgb(220, 54, 47), -- #DC362F (7.5R 5/16)
 			Neutral = rgb(233, 232, 231) -- #E9E8E7 (N9)
 		},
 		honor = rgb(255, 77, 35), -- #FF4D23 (Blizzard Colour)
@@ -146,7 +152,12 @@ D.profile = {
 				target = false,
 				min_alpha = 0.25,
 			},
-			point = {point = "BOTTOM", x = 0, y = 4},
+			point = {
+				point = "BOTTOM",
+				x = 0,
+				y = 4,
+				precision = 1,
+			},
 		},
 	},
 }
@@ -160,7 +171,12 @@ elseif addon.GAMEVERSION.Forever then
 	D.profile.border.color = {r = 1, g = 0.76, b = 0.6, a = 1}
 
 	D.profile.layouts["*"].width = 1192
-	D.profile.layouts["*"].point = {point = "BOTTOM", x = -6, y = 52}
+	D.profile.layouts["*"].point = {
+		point = "BOTTOM",
+		x = -6,
+		y = 52,
+		precision = 1,
+	}
 
 	D.char.rank_points = false
 end
