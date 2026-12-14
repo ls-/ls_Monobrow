@@ -60,9 +60,9 @@ D.global = {
 		addon = rgb(31, 206, 203), -- #1FCECB (Crayola Robin's Egg Blue)
 		faction = {
 			-- Alliance = rgb(0, 173, 240), -- #00ADF0 (Blizzard Colour)
-			Alliance = rgb(64, 84, 202), -- #4054CA (7.5PB 4/16)
+			Alliance = rgb(49, 57, 162), -- #3139a2 (7.5PB 3/14)
 			-- Horde = rgb(255, 41, 52), -- #FF2934 (Blizzard Colour)
-			Horde = rgb(231, 53, 42), -- #E7352A (7.5R 5/16)
+			Horde = rgb(220, 54, 47), -- #DC362F (7.5R 5/16)
 			Neutral = rgb(233, 232, 231) -- #E9E8E7 (N9)
 		},
 		honor = rgb(255, 77, 35), -- #FF4D23 (Blizzard Colour)
