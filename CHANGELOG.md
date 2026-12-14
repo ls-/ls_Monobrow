@@ -3,6 +3,7 @@
 ## Version 120107.02
 
 - Updated precise position controls, they should be pixel-perfect now.
+- Added element and grid snapping in Edit Mode.
 
 ## Version 120107.01
 
