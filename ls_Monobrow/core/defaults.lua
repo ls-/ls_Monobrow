@@ -152,7 +152,12 @@ D.profile = {
 				target = false,
 				min_alpha = 0.25,
 			},
-			point = {point = "BOTTOM", x = 0, y = 4},
+			point = {
+				point = "BOTTOM",
+				x = 0,
+				y = 4,
+				precision = 1,
+			},
 		},
 	},
 }
@@ -166,7 +171,12 @@ elseif addon.GAMEVERSION.Forever then
 	D.profile.border.color = {r = 1, g = 0.76, b = 0.6, a = 1}
 
 	D.profile.layouts["*"].width = 1192
-	D.profile.layouts["*"].point = {point = "BOTTOM", x = -6, y = 52}
+	D.profile.layouts["*"].point = {
+		point = "BOTTOM",
+		x = -6,
+		y = 52,
+		precision = 1,
+	}
 
 	D.char.rank_points = false
 end
