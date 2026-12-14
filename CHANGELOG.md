@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Version 120107.02
+
+- Updated precise position controls, they should be pixel-perfect now.
+
 ## Version 120107.01
 
 - Added 12.1.7 support.

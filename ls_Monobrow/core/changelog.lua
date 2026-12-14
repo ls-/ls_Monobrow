@@ -6,6 +6,5 @@ local _G = getfenv(0)
 
 -- Mine
 addon.CHANGELOG = [[
-- Added 12.1.7 support.
-- [Forever] Added support for pet XP. A bar segment will be automatically shown for eligible pets.
+- Updated precise position controls, they should be pixel-perfect now.
 ]]
