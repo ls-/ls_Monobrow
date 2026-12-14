@@ -9,13 +9,7 @@ local next = _G.next
 -- Mine
 do
 	local DEFAULT_PRESET
-	local defaultIndex = 0
-
-	if C_EditMode.GetEditModeDefaultLayout then
-		defaultIndex = C_EditMode.GetEditModeDefaultLayout()
-	elseif Constants.EditModeLayoutConsts then
-		defaultIndex = Constants.EditModeLayoutConsts.EditModeDefaultLayout
-	end
+	local defaultIndex = C_EditMode.GetEditModeDefaultLayout()
 
 	for k, v in next, Enum.EditModePresetLayouts do
 		if v == defaultIndex then
@@ -44,12 +38,8 @@ LEM:RegisterCallback("rename", function(oldLayoutName, newLayoutName)
 	C.db.profile.layouts[oldLayoutName] = nil
 end)
 
-function addon:GetLayout()
+function addon:GetConfig()
 	return C.db.profile.layouts[addon:GetActiveLayoutName()]
-end
-
-function addon:GetDefaultLayout()
-	return D.profile.layouts["*"]
 end
 
 function addon:GetBorderList()

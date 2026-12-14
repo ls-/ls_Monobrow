@@ -60,7 +60,7 @@ function addon.Font:Create()
 	end
 
 	local font = CreateFontFamily("LSMonobrowFont", members)
-	local newSize = addon:GetDefaultLayout().font.size -- fonts are created before LEM properly loads
+	local newSize = addon:GetConfig().font.size
 	local newOutline = C.db.profile.font.outline and "OUTLINE" or ""
 	local newShadow = C.db.profile.font.shadow
 
@@ -88,7 +88,7 @@ function addon.Font:Create()
 end
 
 function addon.Font:Update()
-	local newSize = addon:GetLayout().font.size
+	local newSize = addon:GetConfig().font.size
 	local newOutline = C.db.profile.font.outline and "OUTLINE" or ""
 	local newShadow = C.db.profile.font.shadow
 
